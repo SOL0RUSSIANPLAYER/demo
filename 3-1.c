@@ -28,14 +28,7 @@ int main()
     printf("x\t\t\tY\n");
     for (double x = begin; x <= end + DBL_EPSILON; x += step)
     {
-        if (x <= 0)
-        {
-            printf("%.2f\t\tНет решения\n", x);
-        }
-        else
-        {
-            printf("%.2f\t\t%lf\n", x, y(x));
-        }
+        printf("%.2f\t\t%lf\n", x, y(x));
     }
     return 0;
 }
