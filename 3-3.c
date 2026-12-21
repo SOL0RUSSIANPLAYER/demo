@@ -65,7 +65,7 @@ int main()
             s += a;
             n++;
         }
-        while(fabs(a) > e);
+        while(fabs(a) >= e);
         printf("%lf\t\t\t%lf\t\t\t%lf\n", x, Y(x), s);
     }
     return 0;
