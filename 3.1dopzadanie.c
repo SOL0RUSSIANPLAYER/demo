@@ -2,12 +2,18 @@
 #include <stdlib.h>
 
 /**
- * @brief Суммирует натуральные числа 1, 2, 3..., пока сумма s не достигнет или не превысит h
+ * @brief Находит последнее слагаемое, при котором сумма 1 + 2 + ... достигает или превышает h
  * @param h - предельное значение суммы
- * @param last - указатель для сохранения последнего слагаемого
+ * @return Последнее слагаемое
+ */
+int getLastTerm(const int h);
+
+/**
+ * @brief Вычисляет сумму натуральных чисел от 1 до last
+ * @param last - последнее слагаемое
  * @return Итоговое значение суммы s
  */
-int calculate(const int h, int *last);
+int calculateSum(const int last);
 
 /**
  * @brief Проверяет, что h — положительное число
@@ -31,8 +37,8 @@ int main()
     int h = getInt();
     checkH(h);
 
-    int last = 0;
-    int s = calculate(h, &last);
+    int last = getLastTerm(h);
+    int s = calculateSum(last);
 
     printf("Последнее слагаемое = %d\n", last);
     printf("Сумма s = %d\n", s);
@@ -40,7 +46,7 @@ int main()
     return 0;
 }
 
-int calculate(const int h, int *last)
+int getLastTerm(const int h)
 {
     int s = 0;
     int current = 0;
@@ -51,7 +57,16 @@ int calculate(const int h, int *last)
         s += current;
     }
 
-    *last = current;
+    return current;
+}
+
+int calculateSum(const int last)
+{
+    int s = 0;
+    for (int i = 1; i <= last; i++)
+    {
+        s += i;
+    }
     return s;
 }
 
