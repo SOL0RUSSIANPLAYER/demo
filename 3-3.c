@@ -29,7 +29,7 @@ void checkStep(const double step);
 void checkE(const double e);
 
 /**
- * @brief Проверяет, что begin > end
+ * @brief Проверяет корректность границ интервала (begin <= end)
  * @param begin - начало интервала
  * @param end - конец интервала
  */
@@ -44,7 +44,7 @@ int main()
     printf("Введите начало интервала:\n");
     double begin = getDouble();
     printf("Введите конец интервала:\n");
-    double end  = getDouble();
+    double end = getDouble();
     printf("Введите шаг интервала:\n");
     double step = getDouble();
     checkStep(step);
@@ -57,15 +57,14 @@ int main()
     {
         double t = (1.0 + x) * (1.0 + x);
         double a = -t;
-        double s = a;
+        double s = 0.0;
         int n = 1;
-        do
+        while (fabs(a) >= e)
         {
-            a = a * (-t) * n / (n + 1.0);
             s += a;
+            a = a * (-t) * n / (n + 1.0);
             n++;
         }
-        while(fabs(a) >= e);
         printf("%lf\t\t\t%lf\t\t\t%lf\n", x, Y(x), s);
     }
     return 0;
@@ -74,7 +73,7 @@ int main()
 double getDouble()
 {
     double val = 0.0;
-    if (scanf("%lf",&val) != 1)
+    if (scanf("%lf", &val) != 1)
     {
         printf("Ошибка");
         exit(1);
