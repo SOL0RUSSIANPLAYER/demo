@@ -7,7 +7,7 @@
  * @param last - указатель для сохранения последнего слагаемого
  * @return Итоговое значение суммы s
  */
-int calculateSum(const int h, int *last);
+int calculate(const int h, int *last);
 
 /**
  * @brief Проверяет, что h — положительное число
@@ -32,7 +32,7 @@ int main()
     checkH(h);
 
     int last = 0;
-    int s = calculateSum(h, &last);
+    int s = calculate(h, &last);
 
     printf("Последнее слагаемое = %d\n", last);
     printf("Сумма s = %d\n", s);
@@ -40,7 +40,7 @@ int main()
     return 0;
 }
 
-int calculateSum(const int h, int *last)
+int calculate(const int h, int *last)
 {
     int s = 0;
     int current = 0;
